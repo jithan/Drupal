@@ -1,0 +1,5 @@
+name: 'User Resume Details'
+type: module
+description: 'A custom module to collect user details and resume.'
+core_version_requirement: ^10 || ^11
+package: 'Custom'

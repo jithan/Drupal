@@ -1,0 +1,72 @@
+<?php
+
+/**
+ * @file
+ * Install file for the User Resume Details module.
+ */
+
+use Drupal\Core\Database\Schema\Schema;
+use Drupal\Core\Database\Driver\mysql\Schema as MysqlSchema;
+
+/**
+ * Implements hook_schema().
+ *
+ * Defines the database schema for the user_resume_data table.
+ */
+function user_resume_details_schema() {
+  $schema['user_resume_data'] = [
+    'description' => 'Stores user resume submission data.',
+    'fields' => [
+      'id' => [
+        'description' => 'The primary identifier for each submission.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'full_name' => [
+        'description' => 'The full name of the user.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'email' => [
+        'description' => 'The email address of the user.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'phone_number' => [
+        'description' => 'The phone number of the user.',
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+      ],
+      'experience' => [
+        'description' => 'The user\'s years of experience.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'skills' => [
+        'description' => 'The skills listed by the user.',
+        'type' => 'text',
+        'not null' => TRUE,
+      ],
+      'resume_fid' => [
+        'description' => 'The file ID of the uploaded resume.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'created' => [
+        'description' => 'The timestamp when the entry was created.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  return $schema;
+}

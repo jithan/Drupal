@@ -1,0 +1,15 @@
+user_resume_details.form:
+  path: '/resume/apply'
+  defaults:
+    _form: '\Drupal\user_resume_details\Form\UserResumeForm'
+    _title: 'Submit Your Resume'
+  requirements:
+    _permission: 'access content'
+
+user_resume_details.thank_you:
+  path: '/resume/thank-you'
+  defaults:
+    _controller: '\Drupal\user_resume_details\Controller\UserResumeThankYouController::thankYou'
+    _title: 'Thank You'
+  requirements:
+    _permission: 'access content'
